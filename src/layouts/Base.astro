@@ -1,0 +1,174 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Quinn Kessler — multidisciplinary designer based in Philadelphia.' } =
+  Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <script is:inline>
+      // Set theme before first paint to avoid flash
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved ?? (prefersDark ? 'dark' : 'light');
+    </script>
+  </head>
+  <body>
+    <header class="site-header container">
+      <a href="/" class="wordmark">Quinn Kessler</a>
+      <nav>
+        <a href="/#work" class="link">Work</a>
+        <a href="/playground" class="link">Playground</a>
+        <a href="/about" class="link">About</a>
+        <a href="mailto:qbk23@drexel.edu" class="link">Contact</a>
+        <button id="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="sun" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <circle cx="8" cy="8" r="4" />
+            <g stroke="currentColor" stroke-width="1.2">
+              <line x1="8" y1="0" x2="8" y2="2.5" />
+              <line x1="8" y1="13.5" x2="8" y2="16" />
+              <line x1="0" y1="8" x2="2.5" y2="8" />
+              <line x1="13.5" y1="8" x2="16" y2="8" />
+              <line x1="2.3" y1="2.3" x2="4" y2="4" />
+              <line x1="12" y1="12" x2="13.7" y2="13.7" />
+              <line x1="2.3" y1="13.7" x2="4" y2="12" />
+              <line x1="12" y1="4" x2="13.7" y2="2.3" />
+            </g>
+          </svg>
+          <svg class="moon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <slot />
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="muted">© {new Date().getFullYear()} Quinn Kessler</p>
+        <nav>
+          <a class="link" href="mailto:qbk23@drexel.edu">Email</a>
+          <a class="link" href="https://www.instagram.com/talentedindividual" target="_blank" rel="noopener">Instagram</a>
+          <a class="link" href="https://www.linkedin.com/in/quinn-kessler" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="link" href="/resume.pdf" target="_blank">Resume</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.getElementById('theme-toggle');
+      toggle?.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('theme', next);
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.15 }
+      );
+      // Content already in view on load appears instantly; only
+      // below-fold content animates in as you scroll to it.
+      document.querySelectorAll('.reveal').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) {
+          el.classList.add('is-visible', 'no-anim');
+        } else {
+          observer.observe(el);
+        }
+      });
+    </script>
+
+    <style>
+      .site-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-block: var(--space-3);
+      }
+
+      .wordmark {
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .site-header nav,
+      .site-footer nav {
+        display: flex;
+        gap: var(--space-3);
+        align-items: center;
+      }
+
+      #theme-toggle {
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        width: 2rem;
+        height: 2rem;
+        display: grid;
+        place-items: center;
+        color: var(--text);
+        cursor: pointer;
+        transition: border-color 0.2s ease;
+      }
+
+      #theme-toggle:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      #theme-toggle .moon {
+        display: none;
+      }
+
+      :global([data-theme='dark']) #theme-toggle .sun {
+        display: none;
+      }
+
+      :global([data-theme='dark']) #theme-toggle .moon {
+        display: block;
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--line);
+        margin-top: var(--space-5);
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-block: var(--space-3);
+        flex-wrap: wrap;
+        gap: var(--space-2);
+      }
+
+      @media (max-width: 640px) {
+        .site-header nav,
+        .site-footer nav {
+          gap: var(--space-2);
+        }
+      }
+    </style>
+  </body>
+</html>

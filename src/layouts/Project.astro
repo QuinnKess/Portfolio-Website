@@ -1,0 +1,49 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  category: string;
+  year: string;
+  description: string;
+}
+
+const { title, category, year, description } = Astro.props;
+---
+
+<Base title={`${title} — Quinn Kessler`} description={description}>
+  <main class="container">
+    <header class="project-header">
+      <p class="muted reveal">
+        <a href="/#work" class="link">← Work</a>
+      </p>
+      <h1 class="reveal">{title}</h1>
+      <div class="meta reveal">
+        <span class="accent">{category}</span>
+        <span class="muted">{year}</span>
+      </div>
+      <p class="description reveal">{description}</p>
+    </header>
+
+    <slot />
+  </main>
+</Base>
+
+<style>
+  .project-header {
+    padding-block: var(--space-4);
+    display: grid;
+    gap: var(--space-2);
+    max-width: 56rem;
+  }
+
+  .meta {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .description {
+    font-size: 1.125rem;
+    max-width: 40rem;
+  }
+</style>

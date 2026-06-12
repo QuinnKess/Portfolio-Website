@@ -1,0 +1,60 @@
+---
+import type { ImageMetadata } from 'astro';
+import Base from '../layouts/Base.astro';
+import Gallery from '../components/Gallery.astro';
+
+const photoModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/photography/*.jpg',
+  { eager: true }
+);
+const paintModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/painting/*.jpg',
+  { eager: true }
+);
+
+const photos = Object.entries(photoModules).map(([path, mod]) => {
+  const name = path.split('/').pop()!.replace('.jpg', '').replace(/-/g, ' ');
+  return { src: mod.default, alt: `Photograph — ${name}` };
+});
+
+const paintings = Object.entries(paintModules).map(([path, mod]) => {
+  const name = path.split('/').pop()!.replace('.jpg', '').replace(/-/g, ' ');
+  return { src: mod.default, alt: `Painting — ${name}` };
+});
+---
+
+<Base
+  title="Playground — Quinn Kessler"
+  description="Photography, painting, and experiments by Quinn Kessler."
+>
+  <main class="container">
+    <header class="page-header">
+      <h1 class="reveal">Playground<span class="accent">.</span></h1>
+      <p class="muted reveal">Where I experiment — photography, painting, and whatever's next.</p>
+    </header>
+
+    <section class="group">
+      <h2 class="muted reveal">Photography</h2>
+      <Gallery images={photos} columns={2} />
+    </section>
+
+    <section class="group">
+      <h2 class="muted reveal">Painting</h2>
+      <Gallery images={paintings} />
+    </section>
+  </main>
+</Base>
+
+<style>
+  .page-header {
+    padding-block: var(--space-4);
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .group {
+    padding-block: var(--space-3);
+    display: grid;
+    gap: var(--space-3);
+  }
+</style>

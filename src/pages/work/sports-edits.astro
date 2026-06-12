@@ -1,0 +1,23 @@
+---
+import type { ImageMetadata } from 'astro';
+import Project from '../../layouts/Project.astro';
+import Gallery from '../../components/Gallery.astro';
+
+const modules = import.meta.glob<{ default: ImageMetadata }>('../../assets/sports/*.jpg', {
+  eager: true,
+});
+
+const images = Object.entries(modules).map(([path, mod]) => {
+  const name = path.split('/').pop()!.replace('.jpg', '').replace(/-/g, ' ');
+  return { src: mod.default, alt: `Sports graphic — ${name}` };
+});
+---
+
+<Project
+  title="Sports Edits"
+  category="Social Graphics"
+  year="2025"
+  description="Game day announcements, player honors, and commitment posts designed for high school baseball social media. Each edit combines action photography, team branding, and bold typography built to stop the scroll."
+>
+  <Gallery images={images} />
+</Project>

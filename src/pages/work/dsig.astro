@@ -1,0 +1,24 @@
+---
+import type { ImageMetadata } from 'astro';
+import Project from '../../layouts/Project.astro';
+import Gallery from '../../components/Gallery.astro';
+
+const modules = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/dsig/*.{jpg,png}',
+  { eager: true }
+);
+
+const images = Object.entries(modules).map(([path, mod]) => {
+  const name = path.split('/').pop()!.replace(/\.(jpg|png)/, '').replace(/-/g, ' ');
+  return { src: mod.default, alt: `DSig design — ${name}` };
+});
+---
+
+<Project
+  title="DSig Graphic Design"
+  category="Brand & Print"
+  year="2025–26"
+  description="Event fliers, shirt designs, and social graphics for the Delta Sigma Phi chapter at Drexel — rush campaigns, philanthropy events, and merch that built a consistent visual identity across print and Instagram."
+>
+  <Gallery images={images} />
+</Project>
