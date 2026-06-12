@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+
+const skills = [
+  'UX Research',
+  'Interaction Design',
+  'Figma',
+  'Photoshop',
+  'Illustrator',
+  'Graphic Design',
+  'Web Design',
+  'Photography',
+  'Painting',
+];
+---
+
+<Base title="About — Quinn Kessler" description="About Quinn Kessler — multidisciplinary designer studying UX & Interaction Design at Drexel University.">
+  <main class="container">
+    <header class="page-header">
+      <h1 class="reveal">About<span class="accent">.</span></h1>
+    </header>
+
+    <section class="bio reveal">
+      <p>
+        I'm Quinn — a multidisciplinary designer from Philadelphia studying User Experience &
+        Interaction Design at Drexel University. I love to experiment: my work runs from UX
+        research and product design to brand identity, sports graphics, photography, and
+        painting.
+      </p>
+      <p>
+        I care about making things that are useful <em>and</em> have a point of view — whether
+        that's a full website for a real client or a flier that gets people to show up.
+      </p>
+    </section>
+
+    <section class="skills">
+      <h2 class="muted reveal">Skills & Tools</h2>
+      <ul class="reveal">
+        {skills.map((s) => <li>{s}</li>)}
+      </ul>
+    </section>
+
+    <section class="cta reveal">
+      <a href="/resume.pdf" target="_blank" class="button">View Resume</a>
+      <a href="mailto:qbk23@drexel.edu" class="link">qbk23@drexel.edu</a>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .page-header {
+    padding-block: var(--space-4);
+  }
+
+  .bio {
+    max-width: 44rem;
+    display: grid;
+    gap: var(--space-2);
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    line-height: 1.5;
+  }
+
+  .skills {
+    padding-block: var(--space-4);
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .skills ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  .skills li {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .skills li:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .cta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-block: var(--space-2) var(--space-4);
+  }
+
+  .button {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    transition: transform 0.25s var(--ease-out), opacity 0.2s ease;
+  }
+
+  .button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+  }
+</style>

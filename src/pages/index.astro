@@ -1,0 +1,257 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import hero from '../assets/hero.jpg';
+import umgThumb from '../assets/umg/01_cover.jpg';
+import sportsThumb from '../assets/sports/champs.jpg';
+import dsigThumb from '../assets/dsig/springrushpost.jpg';
+import photoThumb from '../assets/photography/philly-skyline.jpg';
+import paintThumb from '../assets/painting/piece-1.jpg';
+
+const projects = [
+  {
+    title: 'UMG Website',
+    category: 'Web Design & Development',
+    year: '2026',
+    href: '/work/umg-website',
+    thumb: umgThumb,
+  },
+  {
+    title: 'Sports Edits',
+    category: 'Social Graphics',
+    year: '2025',
+    href: '/work/sports-edits',
+    thumb: sportsThumb,
+  },
+  {
+    title: 'DSig Graphic Design',
+    category: 'Brand & Print',
+    year: '2025–26',
+    href: '/work/dsig',
+    thumb: dsigThumb,
+  },
+];
+---
+
+<Base title="Quinn Kessler — Multidisciplinary Designer">
+  <section class="hero">
+    <Image
+      src={hero}
+      alt="Long-exposure light trails on a Philadelphia highway at night, skyline glowing in black and white"
+      widths={[800, 1400, 2400]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="hero-text container">
+      <p class="kicker">Multidisciplinary designer — Philadelphia, PA</p>
+      <h1>Quinn<br />Kessler<span class="accent">.</span></h1>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="work" class="work">
+      <h2 class="muted reveal">Selected Work</h2>
+      <ul class="project-list">
+        {
+          projects.map((p) => (
+            <li class="reveal">
+              <a href={p.href} class="project-row">
+                <span class="thumb">
+                  <Image src={p.thumb} alt="" widths={[200, 400]} sizes="10rem" />
+                </span>
+                <span class="project-title">{p.title}</span>
+                <span class="muted">{p.category}</span>
+                <span class="muted year">{p.year}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="playground-tease">
+      <div class="tease-head reveal">
+        <h2 class="muted">Playground</h2>
+        <a href="/playground" class="link">See all →</a>
+      </div>
+      <div class="tease-grid">
+        <a href="/playground" class="reveal">
+          <Image src={photoThumb} alt="Philadelphia skyline at night in black and white" widths={[400, 800]} sizes="50vw" />
+        </a>
+        <a href="/playground" class="reveal">
+          <Image src={paintThumb} alt="Dark abstract painting with a glowing yellow halo" widths={[400, 800]} sizes="50vw" />
+        </a>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    height: min(88vh, 60rem);
+    overflow: hidden;
+  }
+
+  .hero :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, transparent 45%);
+  }
+
+  .hero-text {
+    position: absolute;
+    inset-inline: 0;
+    bottom: var(--space-4);
+    z-index: 1;
+    color: #fff;
+  }
+
+  .kicker {
+    margin-bottom: var(--space-2);
+    letter-spacing: 0.02em;
+    animation: rise 0.9s var(--ease-out) both;
+  }
+
+  .hero-text h1 {
+    font-size: clamp(3.5rem, 13vw, 10rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    animation: rise 0.9s var(--ease-out) 0.12s both;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kicker,
+    .hero-text h1 {
+      animation: none;
+    }
+  }
+
+  .work {
+    padding-block: var(--space-4);
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .project-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .project-row {
+    display: grid;
+    grid-template-columns: 10rem 1fr auto auto;
+    gap: var(--space-3);
+    align-items: center;
+    padding-block: var(--space-2);
+    border-top: 1px solid var(--line);
+  }
+
+  .project-list li:last-child .project-row {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .thumb {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  .thumb :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1);
+    transition: filter 0.4s ease, transform 0.5s var(--ease-out);
+  }
+
+  .project-row:hover .thumb :global(img) {
+    filter: grayscale(0);
+    transform: scale(1.04);
+  }
+
+  .project-row:hover .project-title {
+    color: var(--accent);
+  }
+
+  .project-title {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    transition: color 0.25s ease;
+  }
+
+  .year {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .playground-tease {
+    padding-block: var(--space-4);
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .tease-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .tease-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+  }
+
+  .tease-grid a {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+
+  .tease-grid :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  .tease-grid a:hover :global(img) {
+    transform: scale(1.03);
+  }
+
+  @media (max-width: 700px) {
+    .project-row {
+      grid-template-columns: 6rem 1fr auto;
+    }
+
+    .project-row span:nth-child(3) {
+      display: none;
+    }
+
+    .tease-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

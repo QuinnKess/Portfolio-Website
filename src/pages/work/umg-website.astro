@@ -1,0 +1,25 @@
+---
+import type { ImageMetadata } from 'astro';
+import Project from '../../layouts/Project.astro';
+import Gallery from '../../components/Gallery.astro';
+
+const modules = import.meta.glob<{ default: ImageMetadata }>('../../assets/umg/*.jpg', {
+  eager: true,
+});
+
+const images = Object.entries(modules)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([path, mod]) => {
+    const name = path.split('/').pop()!.replace('.jpg', '').replace(/^\d+_/, '').replace(/_/g, ' ');
+    return { src: mod.default, alt: `UMG deck — ${name}` };
+  });
+---
+
+<Project
+  title="UMG Website"
+  category="Web Design & Development"
+  year="2026"
+  description="A complete website designed and built for UMG — a kitchen and bath remodeling business. Multi-page site covering cabinets, countertops, and finishes, with a photo gallery, SEO setup, and print collateral to match."
+>
+  <Gallery images={images} columns={2} />
+</Project>
