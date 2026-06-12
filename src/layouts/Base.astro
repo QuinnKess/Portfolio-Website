@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/inter';
 import '../styles/global.css';
+import { href } from '../lib/href';
 
 interface Props {
   title: string;
@@ -27,11 +28,11 @@ const { title, description = 'Quinn Kessler — multidisciplinary designer based
   </head>
   <body>
     <header class="site-header container">
-      <a href="/" class="wordmark">Quinn Kessler</a>
+      <a href={href('/')} class="wordmark">Quinn Kessler</a>
       <nav>
-        <a href="/#work" class="link">Work</a>
-        <a href="/playground" class="link">Playground</a>
-        <a href="/about" class="link">About</a>
+        <a href={href('/#work')} class="link">Work</a>
+        <a href={href('/playground')} class="link">Playground</a>
+        <a href={href('/about')} class="link">About</a>
         <a href="mailto:qbk23@drexel.edu" class="link">Contact</a>
         <button id="theme-toggle" aria-label="Toggle dark mode">
           <svg class="sun" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -63,7 +64,7 @@ const { title, description = 'Quinn Kessler — multidisciplinary designer based
           <a class="link" href="mailto:qbk23@drexel.edu">Email</a>
           <a class="link" href="https://www.instagram.com/talentedindividual" target="_blank" rel="noopener">Instagram</a>
           <a class="link" href="https://www.linkedin.com/in/quinn-kessler" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="link" href="/resume.pdf" target="_blank">Resume</a>
+          <a class="link" href={href('/resume.pdf')} target="_blank">Resume</a>
         </nav>
       </div>
     </footer>

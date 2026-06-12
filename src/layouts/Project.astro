@@ -1,5 +1,6 @@
 ---
 import Base from './Base.astro';
+import { href } from '../lib/href';
 
 interface Props {
   title: string;
@@ -15,7 +16,7 @@ const { title, category, year, description } = Astro.props;
   <main class="container">
     <header class="project-header">
       <p class="muted reveal">
-        <a href="/#work" class="link">← Work</a>
+        <a href={href('/#work')} class="link">← Work</a>
       </p>
       <h1 class="reveal">{title}</h1>
       <div class="meta reveal">

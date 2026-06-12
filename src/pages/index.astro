@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import { href } from '../lib/href';
 import hero from '../assets/hero.jpg';
 import umgThumb from '../assets/umg/01_cover.jpg';
 import sportsThumb from '../assets/sports/champs.jpg';
@@ -13,21 +14,21 @@ const projects = [
     title: 'UMG Website',
     category: 'Web Design & Development',
     year: '2026',
-    href: '/work/umg-website',
+    href: href('/work/umg-website'),
     thumb: umgThumb,
   },
   {
     title: 'Sports Edits',
     category: 'Social Graphics',
     year: '2025',
-    href: '/work/sports-edits',
+    href: href('/work/sports-edits'),
     thumb: sportsThumb,
   },
   {
     title: 'DSig Graphic Design',
     category: 'Brand & Print',
     year: '2025–26',
-    href: '/work/dsig',
+    href: href('/work/dsig'),
     thumb: dsigThumb,
   },
 ];
@@ -73,13 +74,13 @@ const projects = [
     <section class="playground-tease">
       <div class="tease-head reveal">
         <h2 class="muted">Playground</h2>
-        <a href="/playground" class="link">See all →</a>
+        <a href={href('/playground')} class="link">See all →</a>
       </div>
       <div class="tease-grid">
-        <a href="/playground" class="reveal">
+        <a href={href('/playground')} class="reveal">
           <Image src={photoThumb} alt="Philadelphia skyline at night in black and white" widths={[400, 800]} sizes="50vw" />
         </a>
-        <a href="/playground" class="reveal">
+        <a href={href('/playground')} class="reveal">
           <Image src={paintThumb} alt="Dark abstract painting with a glowing yellow halo" widths={[400, 800]} sizes="50vw" />
         </a>
       </div>

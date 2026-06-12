@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { href } from '../lib/href';
 
 const skills = [
   'UX Research',
@@ -41,7 +42,7 @@ const skills = [
     </section>
 
     <section class="cta reveal">
-      <a href="/resume.pdf" target="_blank" class="button">View Resume</a>
+      <a href={href('/resume.pdf')} target="_blank" class="button">View Resume</a>
       <a href="mailto:qbk23@drexel.edu" class="link">qbk23@drexel.edu</a>
     </section>
   </main>
