@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.next/
+out/
+.astro/
+
+# Local environment
+.env
+.env.local
+
+# Claude Code local session files
+.claude/
+
+# Raw content source files (400MB+ of images/PSDs — site uses optimized copies)
+content/*
+!content/README.md
+
+# macOS
+.DS_Store
