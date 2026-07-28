@@ -1,6 +1,10 @@
 ---
 import '@fontsource-variable/inter';
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/fraunces/opsz-italic.css';
+import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
 import { href } from '../lib/href';
 
 interface Props {
@@ -19,155 +23,299 @@ const { title, description = 'Quinn Kessler — multidisciplinary designer based
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <script is:inline>
-      // Set theme before first paint to avoid flash
-      const saved = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.dataset.theme = saved ?? (prefersDark ? 'dark' : 'light');
-    </script>
+    <meta name="theme-color" content="#07080d" />
+    <ClientRouter />
   </head>
   <body>
-    <header class="site-header container">
-      <a href={href('/')} class="wordmark">Quinn Kessler</a>
-      <nav>
-        <a href={href('/#work')} class="link">Work</a>
-        <a href={href('/playground')} class="link">Playground</a>
-        <a href={href('/about')} class="link">About</a>
-        <a href="mailto:qbk23@drexel.edu" class="link">Contact</a>
-        <button id="theme-toggle" aria-label="Toggle dark mode">
-          <svg class="sun" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-            <circle cx="8" cy="8" r="4" />
-            <g stroke="currentColor" stroke-width="1.2">
-              <line x1="8" y1="0" x2="8" y2="2.5" />
-              <line x1="8" y1="13.5" x2="8" y2="16" />
-              <line x1="0" y1="8" x2="2.5" y2="8" />
-              <line x1="13.5" y1="8" x2="16" y2="8" />
-              <line x1="2.3" y1="2.3" x2="4" y2="4" />
-              <line x1="12" y1="12" x2="13.7" y2="13.7" />
-              <line x1="2.3" y1="13.7" x2="4" y2="12" />
-              <line x1="12" y1="4" x2="13.7" y2="2.3" />
-            </g>
-          </svg>
-          <svg class="moon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-            <path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z" />
-          </svg>
-        </button>
-      </nav>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a href={href('/')} class="wordmark" aria-label="Quinn Kessler — home">
+          <span class="mark-q flourish">Q</span><span class="mark-rest">uinn Kessler</span>
+        </a>
+        <p class="label clock" aria-hidden="true">
+          PHL <span class="tick">—</span> <span data-clock>00:00:00</span>
+        </p>
+        <nav class="label" aria-label="Primary">
+          <a href={href('/#work')} class="link">Work</a>
+          <a href={href('/playground')} class="link">Playground</a>
+          <a href={href('/about')} class="link">About</a>
+          <a href="mailto:qbk23@drexel.edu" class="link">Contact</a>
+        </nav>
+      </div>
     </header>
 
     <slot />
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <p class="muted">© {new Date().getFullYear()} Quinn Kessler</p>
-        <nav>
-          <a class="link" href="mailto:qbk23@drexel.edu">Email</a>
+      <div class="container footer-cta">
+        <p class="label reveal"><span class="tick">●</span> Available for work — 2026</p>
+        <h2 class="footer-title reveal">
+          Let's make something<br />
+          <span class="flourish ignite">luminous.</span>
+        </h2>
+        <a href="mailto:qbk23@drexel.edu" class="button reveal" data-cursor="link">
+          qbk23@drexel.edu <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div class="container footer-meta label">
+        <p>© {new Date().getFullYear()} Quinn Kessler</p>
+        <nav aria-label="Social">
           <a class="link" href="https://www.instagram.com/talentedindividual" target="_blank" rel="noopener">Instagram</a>
           <a class="link" href="https://www.linkedin.com/in/quinn-kessler" target="_blank" rel="noopener">LinkedIn</a>
           <a class="link" href={href('/resume.pdf')} target="_blank">Resume</a>
         </nav>
+        <p class="made">Made after dark <span class="tick">✦</span> Philadelphia</p>
       </div>
     </footer>
 
-    <script>
-      const toggle = document.getElementById('theme-toggle');
-      toggle?.addEventListener('click', () => {
-        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        document.documentElement.dataset.theme = next;
-        localStorage.setItem('theme', next);
-      });
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"><span class="cursor-text">View</span></div>
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
+    <script>
+      function initPage() {
+        /* --- reveal on scroll ------------------------------------ */
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
             }
+          },
+          { threshold: 0.12 }
+        );
+
+        document.querySelectorAll('.reveal, .lines').forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.92 && r.bottom > 0) {
+            // In view on load: line-mask elements still animate in;
+            // plain reveals appear instantly.
+            if (el.classList.contains('lines')) {
+              requestAnimationFrame(() => el.classList.add('is-visible'));
+            } else {
+              el.classList.add('is-visible', 'no-anim');
+            }
+          } else {
+            observer.observe(el);
           }
-        },
-        { threshold: 0.15 }
-      );
-      // Content already in view on load appears instantly; only
-      // below-fold content animates in as you scroll to it.
-      document.querySelectorAll('.reveal').forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.top < window.innerHeight && r.bottom > 0) {
-          el.classList.add('is-visible', 'no-anim');
-        } else {
-          observer.observe(el);
+        });
+
+        /* --- header condenses on scroll -------------------------- */
+        const header = document.getElementById('site-header');
+        const onScroll = () => {
+          header?.classList.toggle('is-scrolled', window.scrollY > 40);
+        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        /* --- live Philadelphia clock ------------------------------ */
+        const clock = document.querySelector('[data-clock]');
+        const fmt = new Intl.DateTimeFormat('en-US', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
+          timeZone: 'America/New_York',
+        });
+        const tickClock = () => {
+          if (clock) clock.textContent = fmt.format(new Date());
+        };
+        tickClock();
+        window.setInterval(tickClock, 1000);
+      }
+
+      /* --- custom cursor (bind once, survives view transitions) --- */
+      function initCursor() {
+        if (window.matchMedia('(pointer: coarse)').matches) return;
+        const dot = document.querySelector('.cursor-dot') as HTMLElement | null;
+        const ring = document.querySelector('.cursor-ring') as HTMLElement | null;
+        if (!dot || !ring) return;
+
+        let mx = innerWidth / 2,
+          my = innerHeight / 2;
+        let rx = mx,
+          ry = my;
+
+        window.addEventListener(
+          'mousemove',
+          (e) => {
+            if (!dot.classList.contains('is-awake')) {
+              dot.classList.add('is-awake');
+              ring.classList.add('is-awake');
+              rx = e.clientX;
+              ry = e.clientY;
+            }
+            mx = e.clientX;
+            my = e.clientY;
+            dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+          },
+          { passive: true }
+        );
+
+        const loop = () => {
+          rx += (mx - rx) * 0.14;
+          ry += (my - ry) * 0.14;
+          ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+          requestAnimationFrame(loop);
+        };
+        loop();
+
+        // Delegated hover states — works across page swaps
+        document.addEventListener('mouseover', (e) => {
+          const t = (e.target as HTMLElement).closest('[data-cursor]');
+          ring.classList.toggle('is-view', t?.getAttribute('data-cursor') === 'view');
+          ring.classList.toggle('is-link', t?.getAttribute('data-cursor') === 'link');
+        });
+      }
+
+      let cursorReady = false;
+      document.addEventListener('astro:page-load', () => {
+        initPage();
+        if (!cursorReady) {
+          cursorReady = true;
+          initCursor();
         }
       });
     </script>
 
     <style>
+      .skip {
+        position: fixed;
+        top: -100%;
+        left: var(--space-2);
+        z-index: 2147483002;
+        background: var(--ember);
+        color: #140700;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+      }
+
+      .skip:focus {
+        top: var(--space-2);
+      }
+
       .site-header {
+        position: fixed;
+        inset-inline: 0;
+        top: 0;
+        z-index: 100;
+        transition: background 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease;
+        border-bottom: 1px solid transparent;
+      }
+
+      .site-header.is-scrolled {
+        background: rgba(7, 8, 13, 0.65);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        border-color: var(--line);
+      }
+
+      .header-inner {
+        max-width: var(--max-width);
+        margin-inline: auto;
+        padding: 1.1rem var(--gutter);
         display: flex;
+        align-items: baseline;
         justify-content: space-between;
-        align-items: center;
-        padding-block: var(--space-3);
+        gap: var(--space-3);
       }
 
       .wordmark {
-        font-weight: 600;
-        letter-spacing: -0.02em;
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
       }
 
-      .site-header nav,
-      .site-footer nav {
+      .mark-q {
+        color: var(--ember);
+        font-size: 1.35rem;
+      }
+
+      .clock {
+        display: none;
+      }
+
+      @media (min-width: 900px) {
+        .clock {
+          display: block;
+          font-variant-numeric: tabular-nums;
+        }
+      }
+
+      .site-header nav {
         display: flex;
-        gap: var(--space-3);
-        align-items: center;
-      }
-
-      #theme-toggle {
-        background: none;
-        border: 1px solid var(--line);
-        border-radius: 50%;
-        width: 2rem;
-        height: 2rem;
-        display: grid;
-        place-items: center;
+        gap: clamp(0.9rem, 2.5vw, 2.2rem);
         color: var(--text);
-        cursor: pointer;
-        transition: border-color 0.2s ease;
       }
 
-      #theme-toggle:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-      }
-
-      #theme-toggle .moon {
-        display: none;
-      }
-
-      :global([data-theme='dark']) #theme-toggle .sun {
-        display: none;
-      }
-
-      :global([data-theme='dark']) #theme-toggle .moon {
-        display: block;
-      }
-
+      /* footer */
       .site-footer {
+        margin-top: var(--space-6);
         border-top: 1px solid var(--line);
-        margin-top: var(--space-5);
+        background:
+          radial-gradient(90% 90% at 50% 120%, rgba(255, 107, 44, 0.13) 0%, transparent 65%),
+          var(--bg-2);
+        overflow: hidden;
       }
 
-      .footer-inner {
+      .footer-cta {
+        padding-block: var(--space-5) var(--space-4);
+        display: grid;
+        gap: var(--space-3);
+        justify-items: start;
+      }
+
+      .footer-cta .tick {
+        animation: pulse 2.4s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.25;
+        }
+      }
+
+      .footer-title {
+        font-size: clamp(2.6rem, 7.5vw, 6.5rem);
+        line-height: 1;
+      }
+
+      .footer-meta {
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
-        padding-block: var(--space-3);
-        flex-wrap: wrap;
         gap: var(--space-2);
+        padding-block: var(--space-3);
+        border-top: 1px solid var(--line);
+      }
+
+      .footer-meta nav {
+        display: flex;
+        gap: var(--space-3);
+      }
+
+      .made .tick {
+        color: var(--amber);
       }
 
       @media (max-width: 640px) {
-        .site-header nav,
-        .site-footer nav {
-          gap: var(--space-2);
+        .header-inner {
+          padding-block: 0.9rem;
+        }
+
+        .wordmark .mark-rest {
+          display: none;
         }
       }
     </style>

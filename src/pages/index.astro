@@ -1,16 +1,18 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import NightScene from '../components/NightScene.astro';
 import { href } from '../lib/href';
-import hero from '../assets/hero.jpg';
 import umgThumb from '../assets/umg/01_cover.jpg';
 import sportsThumb from '../assets/sports/champs.jpg';
 import dsigThumb from '../assets/dsig/springrushpost.jpg';
-import photoThumb from '../assets/photography/philly-skyline.jpg';
+import photoThumb from '../assets/photography/philly-light-trails.jpg';
 import paintThumb from '../assets/painting/piece-1.jpg';
+import skylineThumb from '../assets/photography/philly-skyline.jpg';
 
 const projects = [
   {
+    n: '01',
     title: 'UMG Website',
     category: 'Web Design & Development',
     year: '2026',
@@ -18,6 +20,7 @@ const projects = [
     thumb: umgThumb,
   },
   {
+    n: '02',
     title: 'Sports Edits',
     category: 'Social Graphics',
     year: '2025',
@@ -25,6 +28,7 @@ const projects = [
     thumb: sportsThumb,
   },
   {
+    n: '03',
     title: 'DSig Graphic Design',
     category: 'Brand & Print',
     year: '2025–26',
@@ -32,126 +36,320 @@ const projects = [
     thumb: dsigThumb,
   },
 ];
+
+const marquee = ['Design', 'Photography', 'Paint', 'Motion', 'Type', 'Web'];
 ---
 
 <Base title="Quinn Kessler — Multidisciplinary Designer">
   <section class="hero">
-    <Image
-      src={hero}
-      alt="Long-exposure light trails on a Philadelphia highway at night, skyline glowing in black and white"
-      widths={[800, 1400, 2400]}
-      sizes="100vw"
-      loading="eager"
-      fetchpriority="high"
-    />
-    <div class="hero-text container">
-      <p class="kicker">Multidisciplinary designer — Philadelphia, PA</p>
-      <h1>Quinn<br />Kessler<span class="accent">.</span></h1>
+    <NightScene />
+    <div class="hero-content container">
+      <p class="label hero-kicker lines is-visible">
+        <span class="line"><span class="line-inner">
+          <span class="tick">●</span> Multidisciplinary designer — Philadelphia, PA
+        </span></span>
+      </p>
+      <h1 class="hero-title lines is-visible">
+        <span class="line"><span class="line-inner" style="--line-delay: 0.1s">Quinn</span></span>
+        <span class="line"><span class="line-inner flourish ignite" style="--line-delay: 0.22s">Kessler</span></span>
+      </h1>
+      <p class="hero-sub lines is-visible">
+        <span class="line"><span class="line-inner" style="--line-delay: 0.38s">
+          UX & interaction design student at Drexel — making brands,<br class="wide-only" />
+          websites, and images that glow in the dark.
+        </span></span>
+      </p>
     </div>
+    <a class="scroll-cue label" href="#work" aria-label="Scroll to selected work">
+      <span>Scroll</span>
+      <span class="cue-line" aria-hidden="true"></span>
+    </a>
   </section>
 
-  <main class="container">
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {
+        [0, 1].map(() => (
+          <span class="marquee-run">
+            {marquee.map((w, i) => (
+              <span class={i % 2 ? 'flourish m-word' : 'm-word'}>
+                {w} <span class="tick">✦</span>{' '}
+              </span>
+            ))}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <main id="main" class="container">
     <section id="work" class="work">
-      <h2 class="muted reveal">Selected Work</h2>
-      <ul class="project-list">
+      <div class="section-head reveal">
+        <p class="label"><span class="tick">( 01 )</span> Selected work</p>
+        <p class="label muted">2025 — 2026</p>
+      </div>
+
+      <ul class="project-list" data-preview-zone>
         {
-          projects.map((p) => (
-            <li class="reveal">
-              <a href={p.href} class="project-row">
-                <span class="thumb">
-                  <Image src={p.thumb} alt="" widths={[200, 400]} sizes="10rem" />
+          projects.map((p, i) => (
+            <li class="reveal" style={`--reveal-delay: ${i * 0.08}s`}>
+              <a href={p.href} class="project-row" data-cursor="view" data-preview={p.n}>
+                <span class="p-num label">{p.n}</span>
+                <span class="p-title">{p.title}</span>
+                <span class="p-meta label muted">{p.category}</span>
+                <span class="p-year label muted">{p.year}</span>
+                <span class="p-thumb" aria-hidden="true">
+                  <Image src={p.thumb} alt="" widths={[200, 400]} sizes="7rem" />
                 </span>
-                <span class="project-title">{p.title}</span>
-                <span class="muted">{p.category}</span>
-                <span class="muted year">{p.year}</span>
               </a>
             </li>
           ))
         }
       </ul>
+
+      <!-- floating preview that chases the cursor -->
+      <div class="preview" aria-hidden="true" data-preview-box>
+        {
+          projects.map((p) => (
+            <div class="preview-img" data-preview-img={p.n}>
+              <Image src={p.thumb} alt="" widths={[400, 640]} sizes="21rem" />
+            </div>
+          ))
+        }
+      </div>
     </section>
 
-    <section class="playground-tease">
-      <div class="tease-head reveal">
-        <h2 class="muted">Playground</h2>
-        <a href={href('/playground')} class="link">See all →</a>
+    <section class="tease">
+      <div class="section-head reveal">
+        <p class="label"><span class="tick">( 02 )</span> The playground</p>
+        <a href={href('/playground')} class="link label" data-cursor="link">See it all →</a>
       </div>
       <div class="tease-grid">
-        <a href={href('/playground')} class="reveal">
-          <Image src={photoThumb} alt="Philadelphia skyline at night in black and white" widths={[400, 800]} sizes="50vw" />
+        <a href={href('/playground')} class="t-card t-a reveal" data-cursor="view" data-parallax="-0.06">
+          <Image src={photoThumb} alt="Long-exposure light trails through Philadelphia" widths={[500, 900]} sizes="(max-width: 800px) 100vw, 44vw" />
+          <p class="label t-cap"><span class="tick">✦</span> Photography — after dark</p>
         </a>
-        <a href={href('/playground')} class="reveal">
-          <Image src={paintThumb} alt="Dark abstract painting with a glowing yellow halo" widths={[400, 800]} sizes="50vw" />
+        <a href={href('/playground')} class="t-card t-b reveal" data-cursor="view" data-parallax="0.09">
+          <Image src={paintThumb} alt="Dark abstract painting with a glowing halo" widths={[500, 900]} sizes="(max-width: 800px) 100vw, 34vw" />
+          <p class="label t-cap"><span class="tick">✦</span> Painting — oil & instinct</p>
+        </a>
+        <a href={href('/playground')} class="t-card t-c reveal" data-cursor="view" data-parallax="-0.12">
+          <Image src={skylineThumb} alt="Philadelphia skyline at night" widths={[500, 900]} sizes="(max-width: 800px) 100vw, 30vw" />
+          <p class="label t-cap"><span class="tick">✦</span> The city — my subject</p>
         </a>
       </div>
+      <p class="tease-note reveal">
+        Where the <span class="flourish ignite">experiments</span> live — night photography,
+        paintings, and whatever refuses to sit still.
+      </p>
     </section>
   </main>
 </Base>
 
+<script>
+  function initHome() {
+    /* --- cursor-chasing project preview ---------------------- */
+    const zone = document.querySelector<HTMLElement>('[data-preview-zone]');
+    const box = document.querySelector<HTMLElement>('[data-preview-box]');
+    if (zone && box && matchMedia('(pointer: fine)').matches) {
+      const imgs = box.querySelectorAll<HTMLElement>('[data-preview-img]');
+      let px = 0, py = 0, tx = 0, ty = 0;
+      let active = false;
+      let raf = 0;
+
+      const loop = () => {
+        px += (tx - px) * 0.12;
+        py += (ty - py) * 0.12;
+        box.style.transform = `translate(${px}px, ${py}px) translate(-50%, -50%)`;
+        raf = requestAnimationFrame(loop);
+      };
+
+      zone.addEventListener('mousemove', (e) => {
+        tx = e.clientX;
+        ty = e.clientY;
+        if (!active) {
+          px = tx;
+          py = ty;
+          active = true;
+          box.classList.add('is-on');
+          raf = requestAnimationFrame(loop);
+        }
+      });
+
+      zone.addEventListener('mouseleave', () => {
+        active = false;
+        box.classList.remove('is-on');
+        cancelAnimationFrame(raf);
+      });
+
+      zone.querySelectorAll<HTMLElement>('[data-preview]').forEach((row) => {
+        row.addEventListener('mouseenter', () => {
+          const id = row.dataset.preview;
+          imgs.forEach((img) => img.classList.toggle('is-current', img.dataset.previewImg === id));
+        });
+      });
+    }
+
+    /* --- scroll parallax -------------------------------------- */
+    const els = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
+    if (els.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const vh = innerHeight;
+        for (const el of els) {
+          const speed = parseFloat(el.dataset.parallax || '0');
+          const r = el.getBoundingClientRect();
+          const progress = (r.top + r.height / 2 - vh / 2) / vh; // -0.5 … 0.5-ish
+          el.style.setProperty('--para', `${(progress * speed * -100).toFixed(2)}px`);
+        }
+      };
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+          }
+        },
+        { passive: true }
+      );
+      update();
+    }
+  }
+
+  document.addEventListener('astro:page-load', initHome);
+</script>
+
 <style>
+  /* =========================== hero =========================== */
   .hero {
     position: relative;
-    height: min(88vh, 60rem);
-    overflow: hidden;
-  }
-
-  .hero :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, transparent 45%);
-  }
-
-  .hero-text {
-    position: absolute;
-    inset-inline: 0;
-    bottom: var(--space-4);
-    z-index: 1;
-    color: #fff;
-  }
-
-  .kicker {
-    margin-bottom: var(--space-2);
-    letter-spacing: 0.02em;
-    animation: rise 0.9s var(--ease-out) both;
-  }
-
-  .hero-text h1 {
-    font-size: clamp(3.5rem, 13vw, 10rem);
-    font-weight: 700;
-    line-height: 0.95;
-    letter-spacing: -0.04em;
-    animation: rise 0.9s var(--ease-out) 0.12s both;
-  }
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(2rem);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .kicker,
-    .hero-text h1 {
-      animation: none;
-    }
-  }
-
-  .work {
-    padding-block: var(--space-4);
+    height: 100svh;
+    min-height: 38rem;
     display: grid;
-    gap: var(--space-3);
+    align-items: end;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding-bottom: clamp(5rem, 12vh, 9rem);
+  }
+
+  .hero-kicker {
+    margin-bottom: var(--space-2);
+  }
+
+  .hero-title {
+    font-size: clamp(4.2rem, 14.5vw, 12.5rem);
+    line-height: 0.88;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-title .flourish {
+    letter-spacing: -0.01em;
+    padding-right: 0.08em; /* keep the italic tail unclipped */
+  }
+
+  .hero-sub {
+    margin-top: var(--space-3);
+    max-width: 34rem;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 800px) {
+    .wide-only {
+      display: none;
+    }
+  }
+
+  .scroll-cue {
+    position: absolute;
+    right: var(--gutter);
+    bottom: clamp(5rem, 12vh, 9rem);
+    z-index: 2;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+  }
+
+  @media (min-width: 900px) {
+    .scroll-cue {
+      display: flex;
+    }
+  }
+
+  .cue-line {
+    width: 1px;
+    height: 4.5rem;
+    background: linear-gradient(to bottom, var(--ember), transparent);
+    animation: cue 2.2s var(--ease-luxe) infinite;
+    transform-origin: top;
+  }
+
+  @keyframes cue {
+    0% { transform: scaleY(0); transform-origin: top; }
+    45% { transform: scaleY(1); transform-origin: top; }
+    55% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ========================= marquee ========================== */
+  .marquee {
+    border-block: 1px solid var(--line);
+    overflow: hidden;
+    padding-block: 1.1rem;
+    background: var(--bg-2);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .marquee-run {
+    display: flex;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+    font-weight: 440;
+    letter-spacing: 0.01em;
+    color: var(--text);
+  }
+
+  .m-word {
+    padding-inline: 0.6em 0;
+  }
+
+  .m-word .tick {
+    font-size: 0.55em;
+    vertical-align: 0.35em;
+    padding-left: 0.55em;
+  }
+
+  /* ====================== selected work ======================= */
+  .work {
+    position: relative;
+    padding-block: var(--space-5) var(--space-4);
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: var(--space-3);
   }
 
   .project-list {
@@ -162,97 +360,198 @@ const projects = [
 
   .project-row {
     display: grid;
-    grid-template-columns: 10rem 1fr auto auto;
+    grid-template-columns: 3.5rem 1fr auto auto 7rem;
     gap: var(--space-3);
     align-items: center;
-    padding-block: var(--space-2);
+    padding-block: clamp(1.6rem, 3.5vw, 2.6rem);
     border-top: 1px solid var(--line);
+    transition: padding-left 0.5s var(--ease-luxe);
+    position: relative;
+  }
+
+  .project-row::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--glow);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.7s var(--ease-luxe);
+  }
+
+  .project-row:hover::before {
+    transform: scaleX(1);
+  }
+
+  .project-row:hover {
+    padding-left: 1rem;
   }
 
   .project-list li:last-child .project-row {
     border-bottom: 1px solid var(--line);
   }
 
-  .thumb {
-    display: block;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
+  .p-num {
+    color: var(--faint);
   }
 
-  .thumb :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: grayscale(1);
-    transition: filter 0.4s ease, transform 0.5s var(--ease-out);
-  }
-
-  .project-row:hover .thumb :global(img) {
-    filter: grayscale(0);
-    transform: scale(1.04);
-  }
-
-  .project-row:hover .project-title {
-    color: var(--accent);
-  }
-
-  .project-title {
-    font-size: clamp(1.5rem, 4vw, 2.5rem);
-    font-weight: 600;
+  .p-title {
+    font-family: var(--font-display);
+    font-weight: 460;
+    font-size: clamp(1.9rem, 4.8vw, 3.6rem);
+    line-height: 1.05;
     letter-spacing: -0.02em;
-    transition: color 0.25s ease;
+    transition: color 0.3s ease;
   }
 
-  .year {
+  .project-row:hover .p-title {
+    color: var(--amber);
+  }
+
+  .p-year {
     font-variant-numeric: tabular-nums;
   }
 
-  .playground-tease {
-    padding-block: var(--space-4);
-    display: grid;
-    gap: var(--space-3);
+  .p-thumb {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 2px;
   }
 
-  .tease-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
+  .p-thumb :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) brightness(0.8);
+    transition: filter 0.45s ease, transform 0.6s var(--ease-luxe);
+  }
+
+  .project-row:hover .p-thumb :global(img) {
+    filter: none;
+    transform: scale(1.06);
+  }
+
+  /* floating preview */
+  .preview {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    width: clamp(15rem, 24vw, 22rem);
+    aspect-ratio: 4 / 3;
+    pointer-events: none;
+    opacity: 0;
+    scale: 0.85;
+    rotate: -3deg;
+    transition: opacity 0.35s ease, scale 0.45s var(--ease-luxe), rotate 0.45s var(--ease-luxe);
+    will-change: transform;
+  }
+
+  .preview.is-on {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+
+  .preview-img {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 3px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 60px rgba(255, 107, 44, 0.12);
+  }
+
+  .preview-img.is-current {
+    opacity: 1;
+  }
+
+  .preview-img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (pointer: coarse), (max-width: 900px) {
+    .preview {
+      display: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .p-meta {
+      display: none;
+    }
+
+    .project-row {
+      grid-template-columns: 2.5rem 1fr auto 5.5rem;
+      gap: var(--space-2);
+    }
+  }
+
+  /* ======================== playground tease ================== */
+  .tease {
+    padding-block: var(--space-5);
   }
 
   .tease-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(12, 1fr);
     gap: var(--space-2);
+    align-items: start;
   }
 
-  .tease-grid a {
+  .t-card {
+    position: relative;
     display: block;
-    aspect-ratio: 16 / 10;
     overflow: hidden;
+    border-radius: 3px;
+    transform: translateY(var(--para, 0));
   }
 
-  .tease-grid :global(img) {
+  .t-a { grid-column: 1 / span 6; aspect-ratio: 4 / 3; }
+  .t-b { grid-column: 8 / span 5; aspect-ratio: 3 / 4; margin-top: var(--space-4); }
+  .t-c { grid-column: 3 / span 5; aspect-ratio: 16 / 10; margin-top: calc(-1 * var(--space-3)); }
+
+  .t-card :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s var(--ease-out);
+    filter: brightness(0.85);
+    transition: filter 0.45s ease, transform 0.7s var(--ease-luxe);
   }
 
-  .tease-grid a:hover :global(img) {
-    transform: scale(1.03);
+  .t-card:hover :global(img) {
+    filter: brightness(1);
+    transform: scale(1.04);
   }
 
-  @media (max-width: 700px) {
-    .project-row {
-      grid-template-columns: 6rem 1fr auto;
-    }
+  .t-cap {
+    position: absolute;
+    left: 1rem;
+    bottom: 0.9rem;
+    color: var(--text);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+  }
 
-    .project-row span:nth-child(3) {
-      display: none;
-    }
+  .tease-note {
+    margin-top: var(--space-4);
+    max-width: 36rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+    font-weight: 420;
+    line-height: 1.25;
+  }
 
-    .tease-grid {
-      grid-template-columns: 1fr;
+  @media (max-width: 800px) {
+    .t-a, .t-b, .t-c {
+      grid-column: 1 / -1;
+      margin-top: 0;
     }
   }
 </style>

@@ -3,109 +3,162 @@ import Base from '../layouts/Base.astro';
 import { href } from '../lib/href';
 
 const skills = [
-  'UX Research',
-  'Interaction Design',
-  'Figma',
-  'Photoshop',
-  'Illustrator',
-  'Graphic Design',
-  'Web Design',
-  'Photography',
-  'Painting',
+  ['UX Research', 'Interviews, testing, synthesis'],
+  ['Interaction Design', 'Flows, prototypes, systems'],
+  ['Web Design', 'From Figma to shipped site'],
+  ['Graphic Design', 'Brand, print, social'],
+  ['Photography', 'Long exposure, night, city'],
+  ['Painting', 'Oil, abstraction, instinct'],
 ];
+
+const tools = ['Figma', 'Photoshop', 'Illustrator', 'Astro', 'HTML/CSS', 'Lightroom'];
 ---
 
-<Base title="About — Quinn Kessler" description="About Quinn Kessler — multidisciplinary designer studying UX & Interaction Design at Drexel University.">
-  <main class="container">
-    <header class="page-header">
-      <h1 class="reveal">About<span class="accent">.</span></h1>
+<Base
+  title="About — Quinn Kessler"
+  description="About Quinn Kessler — multidisciplinary designer studying UX & Interaction Design at Drexel University."
+>
+  <main id="main" class="container">
+    <header class="page-head">
+      <p class="label lines is-visible">
+        <span class="line"><span class="line-inner"><span class="tick">( ✦ )</span> About</span></span>
+      </p>
+      <h1 class="lines is-visible">
+        <span class="line"><span class="line-inner" style="--line-delay: 0.08s">Designer of</span></span>
+        <span class="line"><span class="line-inner" style="--line-delay: 0.2s">useful, <span class="flourish ignite">luminous</span></span></span>
+        <span class="line"><span class="line-inner" style="--line-delay: 0.32s">things.</span></span>
+      </h1>
     </header>
 
-    <section class="bio reveal">
-      <p>
+    <section class="bio">
+      <p class="reveal">
         I'm Quinn — a multidisciplinary designer from Philadelphia studying User Experience &
         Interaction Design at Drexel University. I love to experiment: my work runs from UX
-        research and product design to brand identity, sports graphics, photography, and
-        painting.
+        research and product design to brand identity, sports graphics, photography, and painting.
       </p>
-      <p>
-        I care about making things that are useful <em>and</em> have a point of view — whether
-        that's a full website for a real client or a flier that gets people to show up.
+      <p class="reveal">
+        I care about making things that are useful <em class="flourish">and</em> have a point of
+        view — whether that's a full website for a real client or a flier that gets people to
+        show up.
       </p>
     </section>
 
     <section class="skills">
-      <h2 class="muted reveal">Skills & Tools</h2>
-      <ul class="reveal">
-        {skills.map((s) => <li>{s}</li>)}
+      <p class="label reveal"><span class="tick">( 01 )</span> What I do</p>
+      <ul class="skill-list">
+        {
+          skills.map(([name, detail], i) => (
+            <li class="reveal" style={`--reveal-delay: ${i * 0.06}s`}>
+              <span class="s-name">{name}</span>
+              <span class="s-detail label muted">{detail}</span>
+            </li>
+          ))
+        }
       </ul>
     </section>
 
+    <section class="tools">
+      <p class="label reveal"><span class="tick">( 02 )</span> Toolkit</p>
+      <p class="tool-row label reveal">
+        {tools.map((t, i) => (
+          <span>{t}{i < tools.length - 1 && <span class="tick"> ✦ </span>}</span>
+        ))}
+      </p>
+    </section>
+
     <section class="cta reveal">
-      <a href={href('/resume.pdf')} target="_blank" class="button">View Resume</a>
-      <a href="mailto:qbk23@drexel.edu" class="link">qbk23@drexel.edu</a>
+      <a href={href('/resume.pdf')} target="_blank" class="button" data-cursor="link">View Resume</a>
+      <a href="mailto:qbk23@drexel.edu" class="link label" data-cursor="link">qbk23@drexel.edu</a>
     </section>
   </main>
 </Base>
 
 <style>
-  .page-header {
-    padding-block: var(--space-4);
+  .page-head {
+    padding-block: clamp(8rem, 20vh, 13rem) var(--space-4);
+  }
+
+  .page-head h1 {
+    font-size: clamp(2.8rem, 8vw, 7rem);
+    line-height: 1;
+  }
+
+  .page-head .flourish {
+    padding-right: 0.06em;
   }
 
   .bio {
-    max-width: 44rem;
+    max-width: 46rem;
     display: grid;
-    gap: var(--space-2);
-    font-size: clamp(1.125rem, 2vw, 1.5rem);
-    line-height: 1.5;
+    gap: var(--space-3);
+    font-family: var(--font-display);
+    font-weight: 420;
+    font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+    line-height: 1.45;
   }
 
-  .skills {
-    padding-block: var(--space-4);
-    display: grid;
-    gap: var(--space-2);
+  .bio em {
+    font-style: italic;
+    color: var(--amber);
   }
 
-  .skills ul {
+  .skills,
+  .tools {
+    padding-top: var(--space-5);
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .skill-list {
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+
+  .skill-list li {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1);
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--line);
+    transition: padding-left 0.4s var(--ease-luxe);
   }
 
-  .skills li {
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 0.35rem 0.9rem;
-    transition: border-color 0.2s ease, color 0.2s ease;
+  .skill-list li:last-child {
+    border-bottom: 1px solid var(--line);
   }
 
-  .skills li:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+  .skill-list li:hover {
+    padding-left: 0.8rem;
+  }
+
+  .s-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 3vw, 2.1rem);
+    font-weight: 450;
+    transition: color 0.3s ease;
+  }
+
+  .skill-list li:hover .s-name {
+    color: var(--amber);
+  }
+
+  .s-detail {
+    text-align: right;
+  }
+
+  .tool-row {
+    color: var(--text);
+    letter-spacing: 0.18em;
+    line-height: 2.2;
   }
 
   .cta {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: var(--space-3);
-    padding-block: var(--space-2) var(--space-4);
-  }
-
-  .button {
-    background: var(--accent);
-    color: #fff;
-    padding: 0.75rem 1.5rem;
-    border-radius: 999px;
-    font-weight: 600;
-    transition: transform 0.25s var(--ease-out), opacity 0.2s ease;
-  }
-
-  .button:hover {
-    transform: translateY(-2px);
-    opacity: 0.9;
+    padding-block: var(--space-5) var(--space-2);
   }
 </style>

@@ -14,47 +14,121 @@ const paintModules = import.meta.glob<{ default: ImageMetadata }>(
 
 const photos = Object.entries(photoModules).map(([path, mod]) => {
   const name = path.split('/').pop()!.replace('.jpg', '').replace(/-/g, ' ');
-  return { src: mod.default, alt: `Photograph — ${name}` };
+  return { src: mod.default, alt: `Photograph — ${name}`, cat: 'photo' };
 });
 
 const paintings = Object.entries(paintModules).map(([path, mod]) => {
   const name = path.split('/').pop()!.replace('.jpg', '').replace(/-/g, ' ');
-  return { src: mod.default, alt: `Painting — ${name}` };
+  return { src: mod.default, alt: `Painting — ${name}`, cat: 'paint' };
 });
+
+// Interleave so the wall mixes mediums
+const all: typeof photos = [];
+const max = Math.max(photos.length, paintings.length);
+for (let i = 0; i < max; i++) {
+  if (paintings[i]) all.push(paintings[i]);
+  if (photos[i]) all.push(photos[i]);
+}
 ---
 
 <Base
   title="Playground — Quinn Kessler"
   description="Photography, painting, and experiments by Quinn Kessler."
 >
-  <main class="container">
-    <header class="page-header">
-      <h1 class="reveal">Playground<span class="accent">.</span></h1>
-      <p class="muted reveal">Where I experiment — photography, painting, and whatever's next.</p>
+  <main id="main" class="container">
+    <header class="page-head">
+      <p class="label lines is-visible">
+        <span class="line"><span class="line-inner"><span class="tick">( ✦ )</span> Off the clock</span></span>
+      </p>
+      <h1 class="lines is-visible">
+        <span class="line"><span class="line-inner" style="--line-delay: 0.1s">The</span></span>
+        <span class="line"><span class="line-inner flourish ignite" style="--line-delay: 0.22s">playground.</span></span>
+      </h1>
+      <p class="intro reveal" style="--reveal-delay: 0.3s">
+        Where I experiment — long exposures chased through Philadelphia at night,
+        paintings made of instinct, and whatever's next.
+      </p>
     </header>
 
-    <section class="group">
-      <h2 class="muted reveal">Photography</h2>
-      <Gallery images={photos} columns={2} />
-    </section>
+    <div class="filters label" role="group" aria-label="Filter gallery">
+      <button class="chip is-active" data-filter="all" data-cursor="link">All</button>
+      <button class="chip" data-filter="photo" data-cursor="link">Photography</button>
+      <button class="chip" data-filter="paint" data-cursor="link">Painting</button>
+    </div>
 
-    <section class="group">
-      <h2 class="muted reveal">Painting</h2>
-      <Gallery images={paintings} />
-    </section>
+    <Gallery images={all} columns={3} />
   </main>
 </Base>
 
+<script>
+  function initFilters() {
+    const chips = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    if (!chips.length) return;
+    const items = document.querySelectorAll<HTMLElement>('[data-cat]');
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => c.classList.toggle('is-active', c === chip));
+        const f = chip.dataset.filter;
+        items.forEach((item) => {
+          item.classList.toggle('is-hidden', f !== 'all' && item.dataset.cat !== f);
+        });
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initFilters);
+</script>
+
 <style>
-  .page-header {
-    padding-block: var(--space-4);
+  .page-head {
+    padding-block: clamp(8rem, 20vh, 13rem) var(--space-3);
     display: grid;
     gap: var(--space-2);
   }
 
-  .group {
-    padding-block: var(--space-3);
-    display: grid;
-    gap: var(--space-3);
+  .page-head h1 {
+    font-size: clamp(3.4rem, 10vw, 8.5rem);
+    line-height: 0.95;
+  }
+
+  .page-head .flourish {
+    padding-right: 0.08em;
+  }
+
+  .intro {
+    max-width: 34rem;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+  }
+
+  .filters {
+    display: flex;
+    gap: var(--space-1);
+    padding-block: var(--space-2) var(--space-3);
+  }
+
+  .chip {
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: var(--muted);
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.45rem 1.1rem;
+    cursor: pointer;
+    transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  }
+
+  .chip:hover {
+    border-color: var(--line-strong);
+    color: var(--text);
+  }
+
+  .chip.is-active {
+    background: var(--ember);
+    border-color: var(--ember);
+    color: #140700;
   }
 </style>

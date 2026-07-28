@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
-  images: { src: ImageMetadata; alt: string }[];
+  images: { src: ImageMetadata; alt: string; cat?: string }[];
   columns?: number;
 }
 
@@ -12,13 +12,54 @@ const { images, columns = 3 } = Astro.props;
 
 <div class="gallery" style={`--cols: ${columns}`}>
   {
-    images.map(({ src, alt }) => (
-      <figure class="reveal">
-        <Image src={src} alt={alt} widths={[480, 800, 1200]} sizes="(max-width: 640px) 100vw, 33vw" />
+    images.map(({ src, alt, cat }, i) => (
+      <figure
+        class="g-item reveal"
+        data-cat={cat}
+        style={`--reveal-delay: ${(i % 4) * 0.07}s`}
+        data-tilt
+      >
+        <div class="g-frame">
+          <Image src={src} alt={alt} widths={[480, 800, 1200]} sizes="(max-width: 640px) 100vw, 33vw" />
+        </div>
       </figure>
     ))
   }
 </div>
+
+<script>
+  /* 3D tilt-toward-cursor on gallery items (delegated, survives swaps) */
+  const fine = matchMedia('(pointer: fine)').matches;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (fine && !calm) {
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        const item = (e.target as HTMLElement).closest<HTMLElement>('[data-tilt]');
+        if (!item) return;
+        const frame = item.querySelector<HTMLElement>('.g-frame');
+        if (!frame) return;
+        const r = item.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        frame.style.transform = `perspective(50rem) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) scale(1.015)`;
+      },
+      { passive: true }
+    );
+
+    document.addEventListener(
+      'pointerout',
+      (e) => {
+        const item = (e.target as HTMLElement).closest<HTMLElement>('[data-tilt]');
+        if (!item || item.contains(e.relatedTarget as Node)) return;
+        const frame = item.querySelector<HTMLElement>('.g-frame');
+        if (frame) frame.style.transform = '';
+      },
+      { passive: true }
+    );
+  }
+</script>
 
 <style>
   .gallery {
@@ -26,20 +67,39 @@ const { images, columns = 3 } = Astro.props;
     gap: var(--space-2);
   }
 
-  figure {
+  .g-item {
     margin: 0 0 var(--space-2);
     break-inside: avoid;
-    overflow: hidden;
   }
 
-  figure :global(img) {
+  .g-item.is-hidden {
+    display: none;
+  }
+
+  .g-frame {
+    overflow: hidden;
+    border-radius: 3px;
+    border: 1px solid var(--line);
+    transition: transform 0.45s var(--ease-out), box-shadow 0.45s ease, border-color 0.45s ease;
+    will-change: transform;
+  }
+
+  .g-item:hover .g-frame {
+    border-color: rgba(255, 107, 44, 0.35);
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.5),
+      0 0 44px rgba(255, 107, 44, 0.1);
+  }
+
+  .g-frame :global(img) {
     width: 100%;
     height: auto;
-    transition: transform 0.5s var(--ease-out);
+    filter: brightness(0.92);
+    transition: filter 0.4s ease;
   }
 
-  figure:hover :global(img) {
-    transform: scale(1.02);
+  .g-item:hover .g-frame :global(img) {
+    filter: brightness(1.02);
   }
 
   @media (max-width: 900px) {

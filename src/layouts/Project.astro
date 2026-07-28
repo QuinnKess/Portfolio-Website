@@ -7,44 +7,110 @@ interface Props {
   category: string;
   year: string;
   description: string;
+  next?: { title: string; path: string };
 }
 
-const { title, category, year, description } = Astro.props;
+const { title, category, year, description, next } = Astro.props;
 ---
 
 <Base title={`${title} — Quinn Kessler`} description={description}>
-  <main class="container">
-    <header class="project-header">
-      <p class="muted reveal">
-        <a href={href('/#work')} class="link">← Work</a>
+  <main id="main">
+    <header class="case-head container">
+      <p class="label back reveal">
+        <a href={href('/#work')} class="link" data-cursor="link">← All work</a>
       </p>
-      <h1 class="reveal">{title}</h1>
-      <div class="meta reveal">
-        <span class="accent">{category}</span>
-        <span class="muted">{year}</span>
+      <h1 class="case-title lines is-visible">
+        <span class="line"><span class="line-inner">{title}</span></span>
+      </h1>
+      <div class="case-meta lines is-visible">
+        <span class="line"><span class="line-inner" style="--line-delay: 0.15s">
+          <span class="label"><span class="tick">✦</span> {category}</span>
+          <span class="label muted">{year}</span>
+        </span></span>
       </div>
-      <p class="description reveal">{description}</p>
+      <p class="case-desc reveal" style="--reveal-delay: 0.25s">{description}</p>
     </header>
 
-    <slot />
+    <div class="container">
+      <slot />
+    </div>
+
+    {
+      next && (
+        <a href={href(next.path)} class="next-link" data-cursor="view">
+          <div class="container next-inner">
+            <p class="label muted">
+              Next project <span class="tick">→</span>
+            </p>
+            <p class="next-title">
+              {next.title}<span class="accent">.</span>
+            </p>
+          </div>
+        </a>
+      )
+    }
   </main>
 </Base>
 
 <style>
-  .project-header {
-    padding-block: var(--space-4);
+  .case-head {
+    padding-block: clamp(8rem, 20vh, 13rem) var(--space-4);
     display: grid;
     gap: var(--space-2);
-    max-width: 56rem;
   }
 
-  .meta {
+  .back {
+    margin-bottom: var(--space-2);
+  }
+
+  .case-title {
+    font-size: clamp(3rem, 9vw, 8rem);
+    letter-spacing: -0.025em;
+  }
+
+  .case-meta .line-inner {
     display: flex;
     gap: var(--space-3);
+    align-items: baseline;
   }
 
-  .description {
-    font-size: 1.125rem;
-    max-width: 40rem;
+  .case-desc {
+    max-width: 42rem;
+    margin-top: var(--space-2);
+    font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .next-link {
+    display: block;
+    margin-top: var(--space-5);
+    border-top: 1px solid var(--line);
+    background: var(--bg-2);
+    transition: background 0.5s ease;
+  }
+
+  .next-link:hover {
+    background: var(--surface);
+  }
+
+  .next-inner {
+    padding-block: var(--space-4);
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .next-title {
+    font-family: var(--font-display);
+    font-weight: 460;
+    font-size: clamp(2.2rem, 6vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    transition: color 0.3s ease, transform 0.5s var(--ease-luxe);
+  }
+
+  .next-link:hover .next-title {
+    color: var(--amber);
+    transform: translateX(0.6rem);
   }
 </style>
